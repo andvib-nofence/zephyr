@@ -1,3 +1,18 @@
+app:
+  address: 0x29000
+  end_address: 0x1e5000
+  region: flash_primary
+  size: 0x1bc000
+bootconf:
+  address: 0xffd080
+  end_address: 0xffd084
+  region: bootconf
+  size: 0x4
+external_flash:
+  address: 0x0
+  end_address: 0x800000
+  region: external_flash
+  size: 0x800000
 mcuboot:
   address: 0x0
   end_address: 0x28000
@@ -6,7 +21,6 @@ mcuboot:
     - mcuboot_primary
   region: flash_primary
   size: 0x28000
-
 mcuboot_pad:
   address: 0x28000
   end_address: 0x29000
@@ -15,38 +29,37 @@ mcuboot_pad:
     - app
   region: flash_primary
   size: 0x1000
-
-app:
-  address: 0x29000
-  end_address: 0x1c3000
-  region: flash_primary
-  size: 0x19a000
-
-mcuboot_primary_app:
-  address: 0x28000
-  end_address: 0x1c3000
-  span: [mcuboot_pad, app]
-  region: flash_primary
-  size: 0x19b000
-
 mcuboot_primary:
   address: 0x28000
-  end_address: 0x1c3000
-  span: [mcuboot_pad, app]
+  end_address: 0x1e5000
   region: flash_primary
-  size: 0x19b000
-
-# External flash memory partitioning for PM
-external_flash:
-  address: 0x0
-  region: external_flash
-  size: 0x800000
-
+  size: 0x1bd000
+  span:
+  - mcuboot_pad
+  - app
+mcuboot_primary_app:
+  address: 0x28000
+  end_address: 0x1e5000
+  region: flash_primary
+  size: 0x1bd000
+  span:
+  - mcuboot_pad
+  - app
 mcuboot_secondary:
   address: 0x0
-  end_address: 0x19b000
+  end_address: 0x1bc000
   placement:
     align:
       start: 0x1000
   region: external_flash
-  size: 0x19b000
+  size: 0x1bc000
+mcuboot_sram:
+  address: 0x20000000
+  end_address: 0x20010000
+  region: sram_primary
+  size: 0x10000
+sram_primary:
+  address: 0x20010000
+  end_address: 0x2007fe40
+  region: sram_primary
+  size: 0x6fe40
