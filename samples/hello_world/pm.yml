@@ -1,0 +1,7 @@
+tfm:
+size: 0x17800
+  placement:
+    before:
+      - app
+  # This forces the partition manager to pad TF-M so the app starts on a 0x4000 boundary
+  align_next: 0x4000

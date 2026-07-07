@@ -1,9 +1,14 @@
 / {
 	chosen {
 		nordic,pm-ext-flash = &mx25r64;
+		zephyr,console = &uart20;
 	};
 };
 
 &mx25r64 {
+	status = "disabled";
+};
+
+&uart20 {
 	status = "okay";
 };
